@@ -13,7 +13,7 @@ export default function SignUpPage() {
 
     useEffect(() => {
         if (!isUserLoading && user && !user.isAnonymous) {
-        router.push('/');
+            router.push('/');
         }
     }, [user, isUserLoading, router]);
 
