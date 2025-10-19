@@ -28,6 +28,7 @@ import { ScrollArea } from '../ui/scroll-area';
 import { Separator } from '../ui/separator';
 import { useMusicPlayer } from '@/hooks/use-music-player';
 import { useUser } from '@/firebase';
+import { Skeleton } from '../ui/skeleton';
 
 export function AppSidebar() {
   const frequentlyPlayed = useMusicPlayer(state => state.frequentlyPlayed);
