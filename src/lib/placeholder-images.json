@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "album-art-1",
+      "description": "Abstract colorful waves",
+      "imageUrl": "https://images.unsplash.com/photo-1694365899936-850bc6c2b0f6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxhYnN0cmFjdCUyMGNvbG9yZnVsfGVufDB8fHx8MTc2MDgzODk1Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract colorful"
+    },
+    {
+      "id": "album-art-2",
+      "description": "A person listening to music with headphones in a neon-lit city",
+      "imageUrl": "https://images.unsplash.com/photo-1730359982847-3d5f9c98a15d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoZWFkcGhvbmVzJTIwY2l0eXxlbnwwfHx8fDE3NjA4NjY3MDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "headphones city"
+    },
+    {
+      "id": "album-art-3",
+      "description": "Retro cassette tape on a pastel background",
+      "imageUrl": "https://images.unsplash.com/photo-1623184169148-d872f5f1f034?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjYXNzZXR0ZSUyMHJldHJvfGVufDB8fHx8MTc2MDg2NjcwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cassette retro"
+    },
+    {
+      "id": "album-art-4",
+      "description": "Sound waves visualization in vibrant colors",
+      "imageUrl": "https://images.unsplash.com/photo-1704741389627-5991d9953ba3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzb3VuZCUyMHdhdmVzfGVufDB8fHx8MTc2MDg0MTU3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sound waves"
+    },
+    {
+      "id": "album-art-5",
+      "description": "A DJ at a turntable during a live set",
+      "imageUrl": "https://images.unsplash.com/photo-1518308024689-5246c343884c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkaiUyMGxpdmV8ZW58MHx8fHwxNzYwODY2NzA0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dj live"
+    },
+    {
+      "id": "album-art-6",
+      "description": "A lone figure on a hill looking at a starry sky",
+      "imageUrl": "https://images.unsplash.com/photo-1527492662722-dbaf97270863?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3RhcnJ5JTIwc2t5fGVufDB8fHx8MTc2MDg2NjcwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "starry sky"
+    },
+    {
+      "id": "album-art-7",
+      "description": "Close up of a guitar with moody lighting",
+      "imageUrl": "https://images.unsplash.com/photo-1583604518057-6c31e12d4e30?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxndWl0YXIlMjBtb29keXxlbnwwfHx8fDE3NjA4NjY3MDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "guitar moody"
+    },
+    {
+      "id": "album-art-8",
+      "description": "A futuristic cityscape at night",
+      "imageUrl": "https://images.unsplash.com/photo-1683321201755-67c6f575a3bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmdXR1cmlzdGljJTIwY2l0eXNjYXBlfGVufDB8fHx8MTc2MDg1MjQ0OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "futuristic cityscape"
+    }
+  ]
 }
