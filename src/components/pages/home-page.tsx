@@ -2,7 +2,7 @@
 
 import { SongCard } from '@/components/music/song-card';
 import { Card, CardContent } from '@/components/ui/card';
-import { playlists, Song } from '@/lib/data';
+import { playlists, Song, songs as allSongs } from '@/lib/data';
 import Image from 'next/image';
 import { useState } from 'react';
 import { RemixTool } from '../music/remix-tool';
@@ -42,6 +42,14 @@ export function HomePage({ recommendedSongs }: HomePageProps) {
                 </CardContent>
               </Card>
             </Link>
+          ))}
+        </div>
+      </div>
+      <div className="mt-8">
+        <h2 className="text-3xl font-headline font-bold mb-4">All Songs</h2>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6">
+          {allSongs.map(song => (
+            <SongCard key={song.id} song={song} playlist={allSongs} onRemixClick={handleRemixClick} />
           ))}
         </div>
       </div>
