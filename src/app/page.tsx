@@ -13,11 +13,11 @@ import { playlists } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Suspense, useEffect } from 'react';
+import { Suspense, useEffect, type ReactNode } from 'react';
 import { useUser, useAuth } from '@/firebase';
 import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 import { useRouter } from 'next/navigation';
-import { RecommendationsSection, RecommendationsSkeleton } from '@/components/pages/recommendations-section';
+import { RecommendationsSkeleton } from '@/components/pages/recommendations-section';
 
 
 function HeroSection({
@@ -55,7 +55,7 @@ function HeroSection({
   );
 }
 
-export default function Home() {
+function HomeClient({ children }: { children: ReactNode }) {
   const heroPlaylist = playlists[0];
   const heroImage = PlaceHolderImages.find((p) => p.id === 'album-art-2');
   const { user, isUserLoading } = useUser();
@@ -87,12 +87,23 @@ export default function Home() {
           <main className="flex-1 p-4 md:p-8 pt-6">
             <HeroSection playlist={heroPlaylist} image={heroImage} />
             <Suspense fallback={<RecommendationsSkeleton />}>
-              <RecommendationsSection />
+              {children}
             </Suspense>
           </main>
         </SidebarInset>
       </div>
       <MusicPlayer />
     </SidebarProvider>
+  );
+}
+
+
+import { RecommendationsSection } from '@/components/pages/recommendations-section';
+
+export default function Home() {
+  return (
+    <HomeClient>
+      <RecommendationsSection />
+    </HomeClient>
   );
 }
