@@ -9,7 +9,7 @@ export function Logo({ className }: { className?: string }) {
       className={className}
       fill="currentColor"
     >
-      <title>Spotify</title>
+      <title>Music AI</title>
       <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.923 17.588c-.204.32-.58.43-." />
     </svg>
   );

@@ -39,7 +39,7 @@ export function AppSidebar() {
       <SidebarHeader>
         <div className="flex items-center gap-3">
           <Logo className="w-8 h-8" />
-          <h1 className="text-xl font-bold">Spotify</h1>
+          <h1 className="text-xl font-bold">Music AI</h1>
         </div>
       </SidebarHeader>
       <SidebarContent>

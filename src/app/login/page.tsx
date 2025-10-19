@@ -23,9 +23,9 @@ export default function LoginPage() {
         <CardHeader className="text-center">
             <Link href="/" className="flex justify-center items-center gap-3 mb-4">
                 <Logo className="w-8 h-8" />
-                <h1 className="text-2xl font-bold">Spotify</h1>
+                <h1 className="text-2xl font-bold">Music AI</h1>
             </Link>
-          <CardTitle>Log in to Spotify</CardTitle>
+          <CardTitle>Log in to Music AI</CardTitle>
           <CardDescription>
             Don&apos;t have an account?{' '}
             <Link href="/signup" className="text-primary hover:underline">

@@ -8,8 +8,8 @@ import { FirebaseClientProvider } from '@/firebase/client-provider';
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
-  title: 'Spotify',
-  description: 'A Spotify clone built with Next.js and AI.',
+  title: 'Music AI',
+  description: 'A Music AI app built with Next.js and AI.',
 };
 
 export default function RootLayout({
