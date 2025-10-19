@@ -1,0 +1,137 @@
+/**
+ * @fileoverview Firestore Security Rules for the Music App.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a strict user-ownership model for user accounts, playlists, and AI recommendations, ensuring that only the authenticated user can access and modify their own data. Top-level collections like `tracks` and `remixedTracks` are publicly readable. Write access to top-level collections requires authentication.
+ *
+ * Data Structure:
+ * - /userAccounts/{userAccountId}: Stores user account information. `userAccountId` matches the Firebase auth UID.
+ * - /users/{userAccountId}/playlists/{playlistId}: Stores playlists owned by the user.
+ * - /tracks/{trackId}: Stores track information (publicly readable).
+ * - /users/{userAccountId}/aiRecommendations/{aiRecommendationId}: Stores AI recommendations for a user.
+ * - /remixedTracks/{remixedTrackId}: Stores remixed track information (publicly readable).
+ *
+ * Key Security Decisions:
+ * - User accounts can only be created by themselves (Self-Creation) and only modified or deleted by themselves (Ownership).
+ * - Playlists and recommendations are secured via path-based ownership; only the owner can manage them.
+ * - Tracks and remixedTracks are publicly readable but require authentication to create, update or delete.
+ *
+ * Denormalization for Authorization:
+ * - The `userAccountId` is present in the path for playlists and recommendations, allowing direct ownership checks without additional `get()` calls.
+ *
+ * Structural Segregation:
+ * - Private user data (playlists, recommendations) is stored under the `/users/{userId}` path, while public data (tracks, remixedTracks) resides in top-level collections.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Controls access to user account documents.
+     * @path /userAccounts/{userAccountId}
+     * @allow (create) User with UID 'user_abc' can create their account document with id 'user_abc'.
+     * @allow (get, update, delete) User with UID 'user_abc' can get, update, or delete their own account document with id 'user_abc'.
+     * @deny (create) User with UID 'user_xyz' cannot create an account document with id 'user_abc'.
+     * @deny (get, update, delete) User with UID 'user_xyz' cannot get, update, or delete the account document with id 'user_abc'.
+     * @principle Enforces document ownership for user accounts.
+     */
+    match /userAccounts/{userAccountId} {
+      // Only signed-in users can attempt any operations.
+      allow get: if isSignedIn() && isOwner(userAccountId);
+      allow list: if false;
+      allow create: if isSignedIn() && isOwner(userAccountId) && request.resource.data.id == userAccountId;
+      allow update: if isSignedIn() && isExistingOwner(userAccountId) && request.resource.data.id == resource.data.id;
+      allow delete: if isSignedIn() && isExistingOwner(userAccountId);
+    }
+
+    /**
+     * @description Controls access to user playlists.
+     * @path /users/{userAccountId}/playlists/{playlistId}
+     * @allow (create) User with UID 'user_abc' can create a playlist under their user id.
+     * @allow (get, list, update, delete) User with UID 'user_abc' can get, list, update, or delete their own playlists.
+     * @deny (create) User with UID 'user_xyz' cannot create a playlist under user id 'user_abc'.
+     * @deny (get, list, update, delete) User with UID 'user_xyz' cannot get, list, update, or delete playlists under user id 'user_abc'.
+     * @principle Enforces path-based ownership for playlists.
+     */
+    match /users/{userAccountId}/playlists/{playlistId} {
+      allow get: if isSignedIn() && isOwner(userAccountId);
+      allow list: if isSignedIn() && isOwner(userAccountId);
+      allow create: if isSignedIn() && isOwner(userAccountId) && request.resource.data.userAccountId == userAccountId;
+      allow update: if isSignedIn() && isExistingOwner(userAccountId) && request.resource.data.userAccountId == resource.data.userAccountId;
+      allow delete: if isSignedIn() && isExistingOwner(userAccountId);
+    }
+
+    /**
+     * @description Controls access to music tracks.
+     * @path /tracks/{trackId}
+     * @allow (get, list) All users can read track information.
+     * @allow (create, update, delete) Only signed-in users can create, update, or delete track information.
+     * @principle Public read, authenticated write.
+     */
+    match /tracks/{trackId} {
+      allow get, list: if true;
+      allow create: if isSignedIn();
+      allow update: if isSignedIn() && resource != null;
+      allow delete: if isSignedIn() && resource != null;
+    }
+
+    /**
+     * @description Controls access to AI-powered music recommendations for users.
+     * @path /users/{userAccountId}/aiRecommendations/{aiRecommendationId}
+     * @allow (create) User with UID 'user_abc' can create a recommendation under their user id.
+     * @allow (get, list, update, delete) User with UID 'user_abc' can get, list, update, or delete their own recommendations.
+     * @deny (create) User with UID 'user_xyz' cannot create a recommendation under user id 'user_abc'.
+     * @deny (get, list, update, delete) User with UID 'user_xyz' cannot get, list, update, or delete recommendations under user id 'user_abc'.
+     * @principle Enforces path-based ownership for recommendations.
+     */
+    match /users/{userAccountId}/aiRecommendations/{aiRecommendationId} {
+      allow get: if isSignedIn() && isOwner(userAccountId);
+      allow list: if isSignedIn() && isOwner(userAccountId);
+      allow create: if isSignedIn() && isOwner(userAccountId) && request.resource.data.userAccountId == userAccountId;
+      allow update: if isSignedIn() && isExistingOwner(userAccountId) && request.resource.data.userAccountId == resource.data.userAccountId;
+      allow delete: if isSignedIn() && isExistingOwner(userAccountId);
+    }
+
+    /**
+     * @description Controls access to AI-remixed music tracks.
+     * @path /remixedTracks/{remixedTrackId}
+     * @allow (get, list) All users can read remixed track information.
+     * @allow (create, update, delete) Only signed-in users can create, update, or delete remixed track information.
+     * @principle Public read, authenticated write.
+     */
+    match /remixedTracks/{remixedTrackId} {
+      allow get, list: if true;
+      allow create: if isSignedIn();
+      allow update: if isSignedIn() && resource != null;
+      allow delete: if isSignedIn() && resource != null;
+    }
+
+    // --- Helper Functions ---
+
+    /**
+     * @description Checks if the user is signed in.
+     * @return {bool} True if the user is signed in, false otherwise.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * @description Checks if the authenticated user is the owner of the resource.
+     * @param {string} userId The user ID to check against.
+     * @return {bool} True if the user is the owner, false otherwise.
+     */
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    /**
+     * @description Checks if the authenticated user is the owner of the resource and the resource exists.
+     * @param {string} userId The user ID to check against.
+     * @return {bool} True if the user is the owner and the resource exists, false otherwise.
+     */
+    function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+    }
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "entities": {
+    "UserAccount": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserAccount",
+      "type": "object",
+      "description": "Stores user account information, preferences, and activity.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user account."
+        },
+        "username": {
+          "type": "string",
+          "description": "User's chosen username."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address.",
+          "format": "email"
+        },
+        "profileName": {
+          "type": "string",
+          "description": "User's display name."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user account was created.",
+          "format": "date-time"
+        },
+        "lastLogin": {
+          "type": "string",
+          "description": "Timestamp of the user's last login.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "username",
+        "email",
+        "profileName",
+        "createdAt"
+      ]
+    },
+    "Playlist": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Playlist",
+      "type": "object",
+      "description": "Represents a user-created playlist of music tracks.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the playlist."
+        },
+        "userAccountId": {
+          "type": "string",
+          "description": "Reference to UserAccount. (Relationship: UserAccount 1:N Playlist)"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the playlist."
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional description of the playlist."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the playlist was created.",
+          "format": "date-time"
+        },
+        "trackIds": {
+          "type": "array",
+          "description": "References to Tracks in this playlist. (Relationship: Track N:N Playlist)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "userAccountId",
+        "name",
+        "createdAt"
+      ]
+    },
+    "Track": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Track",
+      "type": "object",
+      "description": "Represents a single music track.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the track."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the track."
+        },
+        "artist": {
+          "type": "string",
+          "description": "Name of the artist."
+        },
+        "album": {
+          "type": "string",
+          "description": "Name of the album the track belongs to."
+        },
+        "duration": {
+          "type": "number",
+          "description": "Duration of the track in seconds."
+        },
+        "genre": {
+          "type": "string",
+          "description": "Genre of the track."
+        },
+        "audioUrl": {
+          "type": "string",
+          "description": "URL of the audio file.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "artist",
+        "album",
+        "duration",
+        "genre",
+        "audioUrl"
+      ]
+    },
+    "AIRecommendation": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AIRecommendation",
+      "type": "object",
+      "description": "Stores AI-powered music recommendations for users.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the recommendation."
+        },
+        "userAccountId": {
+          "type": "string",
+          "description": "Reference to UserAccount. (Relationship: UserAccount 1:N AIRecommendation)"
+        },
+        "trackId": {
+          "type": "string",
+          "description": "Reference to Track. (Relationship: AIRecommendation 1:1 Track)"
+        },
+        "recommendationScore": {
+          "type": "number",
+          "description": "Score representing the confidence level of the recommendation."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Reason for the recommendation (e.g., similar to listened tracks)."
+        },
+        "recommendedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the recommendation was generated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userAccountId",
+        "trackId",
+        "recommendationScore",
+        "recommendedAt"
+      ]
+    },
+    "RemixedTrack": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "RemixedTrack",
+      "type": "object",
+      "description": "Stores information about AI-remixed music tracks.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the remixed track."
+        },
+        "originalTrackId": {
+          "type": "string",
+          "description": "Reference to the original Track. (Relationship: Track 1:N RemixedTrack)"
+        },
+        "remixType": {
+          "type": "string",
+          "description": "Type of remix applied (e.g., genre, tempo)."
+        },
+        "audioUrl": {
+          "type": "string",
+          "description": "URL of the remixed audio file.",
+          "format": "uri"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the remix was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "originalTrackId",
+        "remixType",
+        "audioUrl",
+        "createdAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/userAccounts/{userAccountId}",
+        "definition": {
+          "entityName": "UserAccount",
+          "schema": {
+            "$ref": "#/backend/entities/UserAccount"
+          },
+          "description": "Stores user account information. `userAccountId` is the Firebase Authentication UID. This enables rules to use `request.auth.uid == userAccountId` to ensure only the authenticated user can access their own account.",
+          "params": [
+            {
+              "name": "userAccountId",
+              "description": "The Firebase Authentication UID of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userAccountId}/playlists/{playlistId}",
+        "definition": {
+          "entityName": "Playlist",
+          "schema": {
+            "$ref": "#/backend/entities/Playlist"
+          },
+          "description": "Stores user playlists. Uses path-based ownership under `/users/{userAccountId}` to simplify security rules. Enables list operations to only return playlists for a specific user.",
+          "params": [
+            {
+              "name": "userAccountId",
+              "description": "The Firebase Authentication UID of the user who owns the playlist."
+            },
+            {
+              "name": "playlistId",
+              "description": "The unique identifier for the playlist."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/tracks/{trackId}",
+        "definition": {
+          "entityName": "Track",
+          "schema": {
+            "$ref": "#/backend/entities/Track"
+          },
+          "description": "Stores music track information.  No ownership, so stored in a top-level collection.",
+          "params": [
+            {
+              "name": "trackId",
+              "description": "The unique identifier for the track."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userAccountId}/aiRecommendations/{aiRecommendationId}",
+        "definition": {
+          "entityName": "AIRecommendation",
+          "schema": {
+            "$ref": "#/backend/entities/AIRecommendation"
+          },
+          "description": "Stores AI-powered music recommendations for users. Uses path-based ownership under `/users/{userAccountId}` to simplify security rules. Enables list operations to only return recommendations for a specific user.",
+          "params": [
+            {
+              "name": "userAccountId",
+              "description": "The Firebase Authentication UID of the user who owns the recommendation."
+            },
+            {
+              "name": "aiRecommendationId",
+              "description": "The unique identifier for the AI recommendation."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/remixedTracks/{remixedTrackId}",
+        "definition": {
+          "entityName": "RemixedTrack",
+          "schema": {
+            "$ref": "#/backend/entities/RemixedTrack"
+          },
+          "description": "Stores information about AI-remixed music tracks. No explicit ownership, so stored in a top-level collection.",
+          "params": [
+            {
+              "name": "remixedTrackId",
+              "description": "The unique identifier for the remixed track."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to optimize security, scalability, and maintainability while adhering to the principles of Authorization Independence, Clarity of Intent, and DBAC. User accounts are stored in a dedicated `userAccounts` collection, enabling straightforward user management and authentication. All user-owned data, such as playlists and AI recommendations, are stored in subcollections under the `/users/{userAccountId}` path. This parent/child ownership enables simple security rules. The `tracks` and `remixedTracks` are stored in top-level collections due to the lack of explicit ownership in the data model and potentially global access. This segregation of data based on ownership and access patterns ensures predictable security rules and simplifies data management.\n\n**Authorization Independence:** Achieved through path-based ownership for `playlists` and `aiRecommendations`. No `get()` calls are needed in security rules to validate ownership.\n\n**QAPs (Queryability and Protection):**\n*   Secure `list` operations are supported via path-based ownership (`/users/{userAccountId}/playlists`) limiting the ability to read other users' playlists.\n\n**Invariants:**\n*   Ownership is enforced through path-based structure, making it easy to ensure that only the owner can modify their playlists and recommendations.\n*   Timestamps (`createdAt`, `recommendedAt`) can be enforced using security rules to ensure their integrity."
+  }
+}
