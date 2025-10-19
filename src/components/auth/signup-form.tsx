@@ -36,20 +36,18 @@ export function SignUpForm() {
     },
   });
 
-  async function onSubmit(values: z.infer<typeof formSchema>) {
+  function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
-    try {
-      initiateEmailSignUp(auth, values.email, values.password);
-      // The onAuthStateChanged listener in FirebaseProvider will handle the redirect
-    } catch (error: any) {
-      console.error(error);
-      toast({
-        variant: "destructive",
-        title: "Sign up failed",
-        description: error.message || "An unknown error occurred.",
-      });
-      setIsLoading(false);
-    }
+    initiateEmailSignUp(auth, values.email, values.password).catch((error: any) => {
+        console.error(error);
+        toast({
+            variant: "destructive",
+            title: "Sign up failed",
+            description: error.message || "An unknown error occurred.",
+        });
+        setIsLoading(false);
+    });
+    // The onAuthStateChanged listener in FirebaseProvider will handle the redirect
   }
 
   return (
