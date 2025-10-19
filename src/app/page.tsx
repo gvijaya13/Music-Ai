@@ -1,3 +1,4 @@
+'use client';
 import { AppSidebar } from '@/components/layout/app-sidebar';
 import { Header } from '@/components/layout/header';
 import { MusicPlayer } from '@/components/music/music-player';
@@ -15,7 +16,11 @@ import { playlists, songs, type Song } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Suspense } from 'react';
+import { Suspense, useEffect } from 'react';
+import { useUser, useAuth } from '@/firebase';
+import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
+import { useRouter } from 'next/navigation';
+
 
 async function RecommendationsSection() {
   // This is a server component that fetches data and passes it to a client component
@@ -102,6 +107,23 @@ function HeroSection({
 export default function Home() {
   const heroPlaylist = playlists[0];
   const heroImage = PlaceHolderImages.find((p) => p.id === 'album-art-2');
+  const { user, isUserLoading } = useUser();
+  const auth = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      initiateAnonymousSignIn(auth);
+    }
+  }, [isUserLoading, user, auth, router]);
+
+  if (isUserLoading) {
+    return (
+      <div className="flex items-center justify-center h-screen">
+        <Skeleton className="w-48 h-48 rounded-full" />
+      </div>
+    );
+  }
 
   return (
     <SidebarProvider>

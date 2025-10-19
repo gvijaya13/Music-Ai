@@ -7,6 +7,7 @@ import {
   Radio,
   Search,
   ListMusic,
+  User,
 } from 'lucide-react';
 import Link from 'next/link';
 import {
@@ -26,9 +27,11 @@ import { Button } from '../ui/button';
 import { ScrollArea } from '../ui/scroll-area';
 import { Separator } from '../ui/separator';
 import { useMusicPlayer } from '@/hooks/use-music-player';
+import { useUser } from '@/firebase';
 
 export function AppSidebar() {
   const frequentlyPlayed = useMusicPlayer(state => state.frequentlyPlayed);
+  const { user } = useUser();
 
   return (
     <>
@@ -113,16 +116,22 @@ export function AppSidebar() {
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
-        <div className="flex items-center gap-3">
-          <Avatar>
-            <AvatarImage src="https://picsum.photos/seed/user/100/100" data-ai-hint="profile picture" />
-            <AvatarFallback>U</AvatarFallback>
-          </Avatar>
-          <div className="flex flex-col">
-            <span className="font-semibold text-sm">User One</span>
-            <span className="text-xs text-muted-foreground">Free Plan</span>
+        {user ? (
+          <div className="flex items-center gap-3">
+            <Avatar>
+              <AvatarImage src={user.photoURL ?? "https://picsum.photos/seed/user/100/100"} data-ai-hint="profile picture" />
+              <AvatarFallback>
+                {user.displayName ? user.displayName.charAt(0) : <User />}
+              </AvatarFallback>
+            </Avatar>
+            <div className="flex flex-col truncate">
+              <span className="font-semibold text-sm truncate">{user.displayName || user.email || 'Anonymous'}</span>
+              <span className="text-xs text-muted-foreground">{user.isAnonymous ? 'Anonymous User' : 'Free Plan'}</span>
+            </div>
           </div>
-        </div>
+        ) : (
+          <Skeleton className="h-10 w-full" />
+        )}
       </SidebarFooter>
     </>
   );
