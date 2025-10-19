@@ -6,6 +6,7 @@ import {
   Plus,
   Radio,
   Search,
+  ListMusic,
 } from 'lucide-react';
 import Link from 'next/link';
 import {
@@ -24,8 +25,11 @@ import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { Button } from '../ui/button';
 import { ScrollArea } from '../ui/scroll-area';
 import { Separator } from '../ui/separator';
+import { useMusicPlayer } from '@/hooks/use-music-player';
 
 export function AppSidebar() {
+  const frequentlyPlayed = useMusicPlayer(state => state.frequentlyPlayed);
+
   return (
     <>
       <SidebarHeader>
@@ -64,6 +68,28 @@ export function AppSidebar() {
         
         <SidebarGroup className='p-0'>
             <Separator className="my-2" />
+            
+            {frequentlyPlayed.length > 0 && (
+              <>
+                <div className='flex justify-between items-center px-2'>
+                  <SidebarGroupLabel>Frequently Played</SidebarGroupLabel>
+                </div>
+                <SidebarMenu className="px-2">
+                  {frequentlyPlayed.map((song) => (
+                      <SidebarMenuItem key={song.id}>
+                      <SidebarMenuButton asChild>
+                          <Link href="#">
+                          <ListMusic className="w-4 h-4 mr-2 flex-shrink-0" />
+                          {song.title}
+                          </Link>
+                      </SidebarMenuButton>
+                      </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+                <Separator className="my-2" />
+              </>
+            )}
+
             <div className='flex justify-between items-center px-2'>
                 <SidebarGroupLabel>Playlists</SidebarGroupLabel>
                 <Button variant="ghost" size="icon" className="h-7 w-7">
