@@ -29,9 +29,9 @@ export function AppSidebar() {
   return (
     <>
       <SidebarHeader>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           <Logo className="w-8 h-8" />
-          <h1 className="text-xl font-headline font-semibold">Harmonic AI</h1>
+          <h1 className="text-xl font-bold">Spotify</h1>
         </div>
       </SidebarHeader>
       <SidebarContent>
@@ -48,19 +48,11 @@ export function AppSidebar() {
             <SidebarMenuButton asChild>
               <Link href="#">
                 <Search />
-                Discover
+                Search
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild>
-              <Link href="#">
-                <Radio />
-                Radio
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-           <SidebarMenuItem>
             <SidebarMenuButton asChild>
               <Link href="#">
                 <Library />
@@ -84,7 +76,7 @@ export function AppSidebar() {
                     <SidebarMenuItem key={playlist.id}>
                     <SidebarMenuButton asChild>
                         <Link href="#">
-                        <div className="w-6 h-6 mr-2 flex-shrink-0 rounded bg-gradient-to-br from-primary to-accent"></div>
+                        <div className="w-6 h-6 mr-2 flex-shrink-0 rounded bg-muted"></div>
                         {playlist.name}
                         </Link>
                     </SidebarMenuButton>

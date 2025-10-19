@@ -33,7 +33,7 @@ function RecommendationsSkeleton() {
   return (
     <>
       <div className="mt-8">
-        <h2 className="text-3xl font-headline font-bold mb-4">Made For You</h2>
+        <h2 className="text-3xl font-bold mb-4">Made For You</h2>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6">
           {[...Array(6)].map((_, i) => (
             <Card key={i} className="border-none bg-card/50">
@@ -47,7 +47,7 @@ function RecommendationsSkeleton() {
         </div>
       </div>
       <div className="mt-8">
-        <h2 className="text-3xl font-headline font-bold mb-4">Your Library</h2>
+        <h2 className="text-3xl font-bold mb-4">Your Library</h2>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6">
           {[...Array(6)].map((_, i) => (
             <Card key={i} className="border-none bg-card/50">
@@ -84,7 +84,7 @@ function HeroSection({
       )}
       <div className="z-10 text-primary-foreground">
         <h3 className="text-sm font-semibold">Playlist</h3>
-        <h1 className="text-5xl lg:text-7xl font-headline font-bold drop-shadow-lg">
+        <h1 className="text-5xl lg:text-7xl font-bold drop-shadow-lg">
           {playlist.name}
         </h1>
         <p className="mt-2 text-primary-foreground/80 max-w-lg">
