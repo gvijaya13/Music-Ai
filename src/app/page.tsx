@@ -3,7 +3,6 @@ import { AppSidebar } from '@/components/layout/app-sidebar';
 import { Header } from '@/components/layout/header';
 import { MusicPlayer } from '@/components/music/music-player';
 import { Button } from '@/components/ui/button';
-import { Skeleton } from '@/components/ui/skeleton';
 import {
   Sidebar,
   SidebarInset,
@@ -18,6 +17,7 @@ import { useUser, useAuth } from '@/firebase';
 import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 import { useRouter } from 'next/navigation';
 import { RecommendationsSkeleton } from '@/components/pages/recommendations-section';
+import { RecommendationsSection } from '@/components/pages/recommendations-section';
 
 
 function HeroSection({
@@ -70,14 +70,22 @@ function HomeClient({ children }: { children: ReactNode }) {
 
   if (isUserLoading) {
     return (
-      <div className="flex items-center justify-center h-screen">
-        <Skeleton className="w-48 h-48 rounded-full" />
+       <div className="flex min-h-screen bg-background">
+        <Sidebar>
+          <AppSidebar />
+        </Sidebar>
+        <SidebarInset className="pb-24">
+          <Header />
+          <main className="flex-1 p-4 md:p-8 pt-6">
+            <RecommendationsSkeleton />
+          </main>
+        </SidebarInset>
       </div>
     );
   }
 
   return (
-    <SidebarProvider>
+    <>
       <div className="flex min-h-screen bg-background">
         <Sidebar>
           <AppSidebar />
@@ -93,17 +101,17 @@ function HomeClient({ children }: { children: ReactNode }) {
         </SidebarInset>
       </div>
       <MusicPlayer />
-    </SidebarProvider>
+    </>
   );
 }
 
 
-import { RecommendationsSection } from '@/components/pages/recommendations-section';
-
 export default function Home() {
   return (
-    <HomeClient>
-      <RecommendationsSection />
-    </HomeClient>
+    <SidebarProvider>
+      <HomeClient>
+        <RecommendationsSection />
+      </HomeClient>
+    </SidebarProvider>
   );
 }

@@ -20,9 +20,11 @@ export type Playlist = {
 const findImage = (id: string) => {
     const img = PlaceHolderImages.find(p => p.id === id);
     if (!img) {
+        // Find an image that contains 'abstract' in its hint as a fallback
+        const fallbackImg = PlaceHolderImages.find(p => p.imageHint.includes('abstract'));
         return {
-            imageUrl: "https://picsum.photos/seed/error/400/400",
-            imageHint: "placeholder"
+            imageUrl: fallbackImg?.imageUrl || "https://picsum.photos/seed/error/400/400",
+            imageHint: fallbackImg?.imageHint || "placeholder"
         }
     }
     return { imageUrl: img.imageUrl, imageHint: img.imageHint };
